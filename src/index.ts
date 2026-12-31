@@ -50,6 +50,10 @@ const run = async () => {
     app.get("/", (_req: Request, res: Response) => {
       return sendSuccessResponse(res, status.OK, {
         message: "Server is up and running!",
+        data: {
+          timestamps: new Date().toISOString(),
+          connection: "OK",
+        }
       });
     });
 

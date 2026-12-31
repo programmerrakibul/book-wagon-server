@@ -20,19 +20,13 @@ export const verifyTokenID = async (
   try {
     const token = req.headers["authorization"]?.substring(7);
 
-    console.log(`Validating token...`);
-
     if (!token) throw new UnauthorizedError("Unauthorized access!");
 
     const { email } = await admin.auth().verifyIdToken(token);
 
-    console.log(`Verifying email...`);
-
     if (!email) throw new UnauthorizedError("Unauthorized access!");
 
     const dbUser = await User.findOne({ email });
-
-    console.log(`Verifying user...`);
 
     if (!dbUser) throw new UnauthorizedError("Unauthorized access!");
 
@@ -42,8 +36,6 @@ export const verifyTokenID = async (
       email: dbUser.email,
       role: dbUser.role,
     };
-
-    console.log("User verified!");
 
     next();
   } catch (err: unknown) {

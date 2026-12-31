@@ -42,6 +42,7 @@ MONGODB_URI=<your_mongodb_uri_string>
 DB_NAME=book_wagon
 FIREBASE_SERVICE_KEY=<base64_encoded_service_account_json>
 PAYMENT_GATEWAY_SECRET_KEY=<your_stripe_key>
+WEBHOOK_SECRET=<your_stripe_webhook_secret>
 CLIENT_URL=http://localhost:5173
 ```
 
